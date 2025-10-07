@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Meet Your Age</title>
+    <meta name="description" content="Log in to your Meet Your Age account and continue your journey to find meaningful connections.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">Meet Your Age</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-secondary">Log In</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 60px 0; min-height: calc(100vh - 200px);">
+        <div class="container">
+            <div class="form-container">
+                <div class="text-center mb-3">
+                    <h1>Welcome Back!</h1>
+                    <p>Log in to continue your journey to finding meaningful connections.</p>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="loginEmail" 
+                            name="email" 
+                            class="form-control" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            name="password" 
+                            class="form-control" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="remember" style="margin: 0;">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                        Log In
+                    </button>
+
+                    <div class="text-center">
+                        <a href="#" style="color: var(--primary-color); text-decoration: none; font-size: 0.95rem;">
+                            Forgot your password?
+                        </a>
+                    </div>
+                </form>
+
+                <div class="text-center" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <p>Don't have an account? <a href="signup.html" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Sign up here</a></p>
+                </div>
+
+                <!-- Demo Account Info -->
+                <div class="card" style="margin-top: 2rem; background: var(--background-color); border: 2px dashed var(--primary-color);">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Demo Account</h4>
+                    <p style="margin-bottom: 1rem; font-size: 0.95rem;">For testing purposes, you can use any email and password (minimum 6 characters) to log in.</p>
+                    <div style="background: var(--surface-color); padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.9rem;">
+                        <strong>Example:</strong><br>
+                        Email: demo@meetyourage.com<br>
+                        Password: password123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom text-center">
+                <p>&copy; 2025 Meet Your Age. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/socket-manager.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

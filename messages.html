@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Meet Your Age</title>
+    <meta name="description" content="Chat with your matches on Meet Your Age. Start meaningful conversations.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">Meet Your Age</a>
+            <ul class="nav-links">
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="messages.html">Messages</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="profile.html" class="btn btn-secondary">My Profile</a>
+                <button onclick="logout()" class="btn btn-primary">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 60px 0; min-height: calc(100vh - 200px);">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h1>Messages</h1>
+                <p>Connect with your matches and start meaningful conversations.</p>
+            </div>
+
+            <div class="chat-container">
+                <!-- Chat Sidebar -->
+                <div class="chat-sidebar">
+                    <div style="padding: 1rem; border-bottom: 1px solid var(--border-color);">
+                        <h3>Your Matches</h3>
+                        <input type="text" placeholder="Search conversations..." style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 6px; margin-top: 0.5rem;">
+                    </div>
+                    
+                    <div class="chat-contacts">
+                        <!-- Sample contacts -->
+                        <div class="chat-contact active" data-user-id="1" onclick="switchChat(1)" style="padding: 1rem; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: var(--transition);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">👩‍🦰</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">Sarah Johnson</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Hey! Thanks for the like! 😊</div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">2m</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-contact" data-user-id="2" onclick="switchChat(2)" style="padding: 1rem; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: var(--transition);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">👨‍💻</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">Mike Chen</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">That hiking photo looks amazing!</div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">1h</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-contact" data-user-id="3" onclick="switchChat(3)" style="padding: 1rem; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: var(--transition);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">👩‍🎨</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">Emma Wilson</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Coffee this weekend?</div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">3h</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-contact" data-user-id="4" onclick="switchChat(4)" style="padding: 1rem; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: var(--transition);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">👨‍🏫</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem;">David Rodriguez</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Loved your travel stories!</div>
+                                </div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">1d</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Main Area -->
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">👩‍🦰</div>
+                            <div>
+                                <div style="font-weight: 600;">Sarah Johnson</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary);">Online now</div>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-secondary" onclick="viewProfile()">View Profile</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="messagesContainer">
+                        <!-- Sample messages -->
+                        <div class="message received">
+                            <div>Hey! Thanks for the like! 😊</div>
+                            <div style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">2:45 PM</div>
+                        </div>
+                        
+                        <div class="message sent">
+                            <div>Hi Sarah! I loved reading your profile. We seem to have a lot in common!</div>
+                            <div style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">2:47 PM</div>
+                        </div>
+                        
+                        <div class="message received">
+                            <div>I noticed you love hiking too! What's your favorite trail around here?</div>
+                            <div style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">2:50 PM</div>
+                        </div>
+                        
+                        <div class="message sent">
+                            <div>I absolutely love the trail at Mount Wilson! The sunset views are incredible. Have you been there?</div>
+                            <div style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">2:52 PM</div>
+                        </div>
+                        
+                        <div class="message received">
+                            <div>No way! That's one of my favorite spots too! We should definitely check it out together sometime 🏔️</div>
+                            <div style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">Just now</div>
+                        </div>
+                    </div>
+
+                    <form class="chat-input" id="chatInputForm">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Type your message..." 
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- No Conversations Yet -->
+            <div id="noConversations" class="card text-center" style="display: none; margin-top: 2rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+                <h3>No conversations yet</h3>
+                <p>Start browsing profiles and connecting with people you like. When you match with someone, you can start chatting here!</p>
+                <a href="browse.html" class="btn btn-primary">Browse Profiles</a>
+            </div>
+
+            <!-- Conversation Tips -->
+            <div class="card" style="margin-top: 2rem; background: var(--background-color);">
+                <h3 style="color: var(--primary-color);">Conversation Tips</h3>
+                <div class="card-grid">
+                    <div>
+                        <h4>🎯 Be Genuine</h4>
+                        <p>Ask thoughtful questions about their interests and experiences. Show genuine curiosity about who they are.</p>
+                    </div>
+                    <div>
+                        <h4>💫 Share Stories</h4>
+                        <p>Share interesting experiences and stories from your own life. This helps create deeper connections.</p>
+                    </div>
+                    <div>
+                        <h4>⚡ Keep it Light</h4>
+                        <p>Start with casual, fun topics. Save deeper conversations for when you've built some rapport.</p>
+                    </div>
+                    <div>
+                        <h4>📅 Suggest Meeting</h4>
+                        <p>When conversation flows well, suggest meeting for coffee or a fun activity you both enjoy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom text-center">
+                <p>&copy; 2025 Meet Your Age. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/socket-manager.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Sample chat data
+        const chatData = {
+            1: [
+                { text: "Hey! Thanks for the like! 😊", sender: 1, time: "2:45 PM" },
+                { text: "Hi Sarah! I loved reading your profile. We seem to have a lot in common!", sender: 'user', time: "2:47 PM" },
+                { text: "I noticed you love hiking too! What's your favorite trail around here?", sender: 1, time: "2:50 PM" },
+                { text: "I absolutely love the trail at Mount Wilson! The sunset views are incredible. Have you been there?", sender: 'user', time: "2:52 PM" },
+                { text: "No way! That's one of my favorite spots too! We should definitely check it out together sometime 🏔️", sender: 1, time: "Just now" }
+            ],
+            2: [
+                { text: "That hiking photo looks amazing!", sender: 2, time: "1:30 PM" },
+                { text: "Thanks! That was from last weekend's adventure.", sender: 'user', time: "1:32 PM" }
+            ],
+            3: [
+                { text: "Coffee this weekend?", sender: 3, time: "11:00 AM" },
+                { text: "That sounds great! I know a perfect place.", sender: 'user', time: "11:15 AM" }
+            ],
+            4: [
+                { text: "Loved your travel stories!", sender: 4, time: "Yesterday" },
+                { text: "Thank you! I have so many more to share.", sender: 'user', time: "Yesterday" }
+            ]
+        };
+
+        const userNames = {
+            1: 'Sarah Johnson',
+            2: 'Mike Chen', 
+            3: 'Emma Wilson',
+            4: 'David Rodriguez'
+        };
+
+        const userEmojis = {
+            1: '👩‍🦰',
+            2: '👨‍💻',
+            3: '👩‍🎨',
+            4: '👨‍🏫'
+        };
+
+        let currentChat = 1;
+
+        function switchChat(userId) {
+            currentChat = userId;
+            
+            // Update active contact
+            document.querySelectorAll('.chat-contact').forEach(contact => {
+                contact.classList.remove('active');
+            });
+            document.querySelector(`[data-user-id="${userId}"]`).classList.add('active');
+            
+            // Update chat header
+            const chatHeader = document.querySelector('.chat-header');
+            chatHeader.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">${userEmojis[userId]}</div>
+                    <div>
+                        <div style="font-weight: 600;">${userNames[userId]}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">Online now</div>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-secondary" onclick="viewProfile()">View Profile</button>
+                </div>
+            `;
+            
+            // Load messages
+            loadChatMessages(userId);
+        }
+
+        function loadChatMessages(userId) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messages = chatData[userId] || [];
+            
+            messagesContainer.innerHTML = '';
+            
+            messages.forEach(message => {
+                const messageEl = document.createElement('div');
+                messageEl.className = `message ${message.sender === 'user' ? 'sent' : 'received'}`;
+                messageEl.innerHTML = `
+                    <div>${message.text}</div>
+                    <div style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem;">${message.time}</div>
+                `;
+                messagesContainer.appendChild(messageEl);
+            });
+
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function viewProfile() {
+            alert(`Viewing ${userNames[currentChat]}'s profile...`);
+        }
+
+        // Override the message sending function
+        document.getElementById('chatInputForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const messageInput = document.getElementById('messageInput');
+            const messageText = messageInput.value.trim();
+            
+            if (!messageText) return;
+
+            // Add message to chat data
+            if (!chatData[currentChat]) {
+                chatData[currentChat] = [];
+            }
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            chatData[currentChat].push({
+                text: messageText,
+                sender: 'user',
+                time: timeStr
+            });
+
+            // Clear input and reload messages
+            messageInput.value = '';
+            loadChatMessages(currentChat);
+            
+            // Simulate response after 2 seconds
+            setTimeout(() => {
+                const responses = [
+                    "That's really interesting!",
+                    "I totally agree with you on that.",
+                    "Wow, I never thought about it that way!",
+                    "You seem like such a genuine person.",
+                    "I'd love to hear more about that!",
+                    "That sounds like so much fun!",
+                    "We definitely have that in common!"
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                const responseTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                chatData[currentChat].push({
+                    text: randomResponse,
+                    sender: currentChat,
+                    time: responseTime
+                });
+                
+                loadChatMessages(currentChat);
+            }, 2000);
+        });
+
+        // Add hover effects to chat contacts
+        document.querySelectorAll('.chat-contact').forEach(contact => {
+            contact.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.backgroundColor = 'var(--background-color)';
+                }
+            });
+            
+            contact.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.backgroundColor = 'transparent';
+                }
+            });
+        });
+
+        // Initialize first chat
+        loadChatMessages(1);
+    </script>
+
+    <style>
+        .chat-contact.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .chat-contact.active .chat-contact div[style*="color: var(--text-secondary)"] {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+    </style>
+</body>
+</html>

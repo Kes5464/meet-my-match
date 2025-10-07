@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Matches - Meet Your Age</title>
+    <meta name="description" content="Discover potential matches on Meet Your Age. Find people who share your interests and values.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">Meet Your Age</a>
+            <ul class="nav-links">
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="messages.html">Messages</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="profile.html" class="btn btn-secondary">My Profile</a>
+                <button onclick="logout()" class="btn btn-primary">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 60px 0; min-height: calc(100vh - 200px);">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h1>Discover Your Match</h1>
+                <p>Find meaningful connections with people who share your interests and values.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>Filter Your Matches</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
+                    <div class="form-group">
+                        <label for="ageFilter">Age Range</label>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <input type="number" id="ageMin" placeholder="Min" style="width: 80px; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 6px;" min="18" max="100">
+                            <span>-</span>
+                            <input type="number" id="ageMax" placeholder="Max" style="width: 80px; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 6px;" min="18" max="100">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="locationFilter">Location</label>
+                        <input type="text" id="locationFilter" placeholder="City or distance" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="interestsFilter">Interests</label>
+                        <input type="text" id="interestsFilter" placeholder="e.g., hiking, cooking" class="form-control">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <button onclick="applyFilters()" class="btn btn-primary" style="width: 100%;">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <div class="text-center">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: var(--primary-color);" id="totalProfiles">Loading...</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Profiles to explore</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: var(--primary-color);" id="newMatches">3</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">New matches today</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: var(--primary-color);">85%</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Avg compatibility</div>
+                </div>
+                <div class="text-center">
+                    <button onclick="refreshProfiles()" class="btn btn-primary" style="padding: 0.5rem 1rem;">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profiles Grid -->
+            <div id="profilesContainer" class="card-grid">
+                <!-- Profiles will be loaded here by JavaScript -->
+            </div>
+
+            <!-- No More Profiles Message -->
+            <div id="noMoreProfiles" class="card text-center" style="display: none; background: var(--background-color);">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                <h3>You've seen all available matches!</h3>
+                <p>Check back later for new profiles, or adjust your filters to see more options.</p>
+                <div style="margin-top: 1.5rem;">
+                    <button onclick="resetFilters()" class="btn btn-secondary">Reset Filters</button>
+                    <a href="edit-profile.html" class="btn btn-primary">Update My Profile</a>
+                </div>
+            </div>
+
+            <!-- Match Tips -->
+            <div class="card" style="margin-top: 3rem; background: var(--background-color);">
+                <h3 style="color: var(--primary-color);">Tips for Better Matches</h3>
+                <div class="card-grid">
+                    <div>
+                        <h4>👍 Like Genuinely</h4>
+                        <p>Take time to read profiles and like people you're genuinely interested in getting to know.</p>
+                    </div>
+                    <div>
+                        <h4>💬 Start Conversations</h4>
+                        <p>Don't wait for others to message first. A simple, genuine message can lead to great connections.</p>
+                    </div>
+                    <div>
+                        <h4>📸 Complete Your Profile</h4>
+                        <p>Profiles with photos and detailed information get 10x more matches and messages.</p>
+                    </div>
+                    <div>
+                        <h4>🎯 Be Specific</h4>
+                        <p>Use filters to find people who match what you're really looking for in a relationship.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom text-center">
+                <p>&copy; 2025 Meet Your Age. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Match Modal -->
+    <div id="matchModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+        <div style="background-color: var(--surface-color); margin: 10% auto; padding: 2rem; border-radius: var(--border-radius); width: 90%; max-width: 500px; text-align: center; position: relative;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h2 style="color: var(--primary-color); margin-bottom: 1rem;">It's a Match!</h2>
+            <p style="margin-bottom: 2rem;">You and <span id="matchName"></span> liked each other!</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button onclick="startConversation()" class="btn btn-primary">Send Message</button>
+                <button onclick="closeMatchModal()" class="btn btn-secondary">Keep Browsing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Additional functions for browse page
+        async function applyFilters() {
+            const ageMin = document.getElementById('ageMin').value;
+            const ageMax = document.getElementById('ageMax').value;
+            const location = document.getElementById('locationFilter').value;
+            const interests = document.getElementById('interestsFilter').value;
+            
+            console.log('Applying filters:', { ageMin, ageMax, location, interests });
+            
+            // Show loading state
+            const container = document.getElementById('profilesContainer');
+            container.innerHTML = '<div class="loading-container" style="text-align: center; padding: 2rem;"><div class="loading"></div><p>Finding matches with your preferences...</p></div>';
+            
+            try {
+                // Fetch new profiles with filters
+                if (window.datingAPI) {
+                    const filters = {};
+                    if (ageMin) filters.minAge = parseInt(ageMin);
+                    if (ageMax) filters.maxAge = parseInt(ageMax);
+                    
+                    const filteredProfiles = await window.datingAPI.fetchProfiles(15, filters);
+                    appState.profiles = filteredProfiles;
+                    localStorage.setItem('profiles', JSON.stringify(filteredProfiles));
+                }
+                
+                loadProfiles(); // Reload profiles with filters
+                showSuccess('Filters applied! Found new matches for you.');
+            } catch (error) {
+                console.error('Error applying filters:', error);
+                loadProfiles(); // Fallback to current profiles
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('ageMin').value = '';
+            document.getElementById('ageMax').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('interestsFilter').value = '';
+            loadProfiles();
+        }
+
+        async function refreshProfiles() {
+            try {
+                // Clear cache and load fresh profiles
+                if (window.datingAPI) {
+                    window.datingAPI.cache.clear();
+                }
+                
+                const container = document.getElementById('profilesContainer');
+                container.innerHTML = '<div class="loading-container" style="text-align: center; padding: 2rem;"><div class="loading"></div><p>Loading fresh profiles...</p></div>';
+                
+                // Force reload from API
+                await loadProfiles();
+                showSuccess('Fresh profiles loaded! 🎉');
+                
+                // Update new matches count
+                document.getElementById('newMatches').textContent = Math.floor(Math.random() * 8) + 2;
+                
+            } catch (error) {
+                console.error('Error refreshing profiles:', error);
+                showError('refreshError', 'Unable to refresh profiles. Please try again.');
+            }
+        }
+
+        // Check API status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.datingAPI) {
+                const quota = window.datingAPI.checkQuota();
+                console.log('API Quota:', quota);
+                
+                if (quota.remaining < 10) {
+                    showSuccess(`API quota low: ${quota.remaining} requests remaining until ${quota.resetTime.toLocaleTimeString()}`);
+                }
+            }
+        });
+
+        function showMatchModal(profileName) {
+            document.getElementById('matchName').textContent = profileName;
+            document.getElementById('matchModal').style.display = 'block';
+        }
+
+        function closeMatchModal() {
+            document.getElementById('matchModal').style.display = 'none';
+        }
+
+        function startConversation() {
+            closeMatchModal();
+            window.location.href = 'messages.html';
+        }
+
+        // Override the handleLike function for this page
+        function handleLikeOnBrowse(profileId) {
+            const profile = appState.profiles.find(p => p.id == profileId);
+            if (profile) {
+                // Simulate a match (50% chance)
+                if (Math.random() > 0.5) {
+                    showMatchModal(profile.name);
+                } else {
+                    showSuccess(`You liked ${profile.name}!`);
+                }
+                
+                // Remove from current profiles
+                appState.profiles = appState.profiles.filter(p => p.id != profileId);
+                localStorage.setItem('profiles', JSON.stringify(appState.profiles));
+                
+                // Update count
+                document.getElementById('totalProfiles').textContent = appState.profiles.length;
+                
+                loadProfiles();
+                
+                if (appState.profiles.length === 0) {
+                    document.getElementById('noMoreProfiles').style.display = 'block';
+                }
+            }
+        }
+
+        // Update the click handler for this page
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('like-btn')) {
+                handleLikeOnBrowse(e.target.dataset.profileId);
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('matchModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMatchModal();
+            }
+        });
+    </script>
+
+    <!-- Main JavaScript Files -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/socket-manager.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

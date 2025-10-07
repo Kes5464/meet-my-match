@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Meet Your Age</title>
+    <meta name="description" content="Join Meet Your Age today and start your journey to finding meaningful connections with like-minded people.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">Meet Your Age</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-secondary">Log In</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 60px 0; min-height: calc(100vh - 200px);">
+        <div class="container">
+            <div class="form-container">
+                <div class="text-center mb-3">
+                    <h1>Join Meet Your Age</h1>
+                    <p>Create your account and start finding meaningful connections today.</p>
+                </div>
+
+                <form id="signupForm" novalidate>
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="signupName" 
+                            name="name" 
+                            class="form-control" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="signupEmail" 
+                            name="email" 
+                            class="form-control" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupAge">Age</label>
+                        <input 
+                            type="number" 
+                            id="signupAge" 
+                            name="age" 
+                            class="form-control" 
+                            placeholder="Enter your age"
+                            min="18" 
+                            max="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupGender">Gender</label>
+                        <select 
+                            id="signupGender" 
+                            name="gender" 
+                            class="form-control" 
+                            required
+                        >
+                            <option value="">Select your gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="non-binary">Non-binary</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            name="password" 
+                            class="form-control" 
+                            placeholder="Create a password (minimum 6 characters)"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="signupConfirmPassword" 
+                            name="confirmPassword" 
+                            class="form-control" 
+                            placeholder="Confirm your password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="terms" required style="margin-top: 0.25rem;">
+                            <span>I agree to the <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms of Service</a> and <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" name="newsletter" style="margin-top: 0.25rem;">
+                            <span>I'd like to receive updates and dating tips via email</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                        Create My Account
+                    </button>
+                </form>
+
+                <div class="text-center" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <p>Already have an account? <a href="login.html" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Log in here</a></p>
+                </div>
+
+                <!-- Benefits Section -->
+                <div class="card" style="margin-top: 2rem; background: var(--background-color);">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">What you'll get:</h4>
+                    <ul style="margin-left: 1.2rem; color: var(--text-secondary);">
+                        <li>Access to thousands of verified profiles</li>
+                        <li>Smart matching based on your preferences</li>
+                        <li>Secure messaging with your matches</li>
+                        <li>Advanced privacy and safety features</li>
+                        <li>Mobile-optimized dating experience</li>
+                    </ul>
+                </div>
+
+                <!-- Safety Info -->
+                <div style="margin-top: 2rem; padding: 1rem; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: var(--border-radius); color: white; text-align: center;">
+                    <p style="margin-bottom: 0; color: white;"><strong>🔒 Your safety is our priority.</strong> All profiles are verified and we never share your personal information.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom text-center">
+                <p>&copy; 2025 Meet Your Age. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/socket-manager.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

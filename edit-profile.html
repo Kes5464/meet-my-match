@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Meet Your Age</title>
+    <meta name="description" content="Edit your Meet Your Age profile to attract better matches.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">Meet Your Age</a>
+            <ul class="nav-links">
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="messages.html">Messages</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="profile.html" class="btn btn-secondary">View Profile</a>
+                <button onclick="logout()" class="btn btn-primary">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 60px 0; min-height: calc(100vh - 200px);">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="text-center mb-3">
+                    <h1>Edit Your Profile</h1>
+                    <p>Update your information to attract better matches and showcase your personality.</p>
+                </div>
+
+                <form id="editProfileForm" class="card" novalidate>
+                    <!-- Profile Photo Section -->
+                    <div class="form-group text-center">
+                        <h3>Profile Photo</h3>
+                        <div class="profile-image" style="width: 120px; height: 120px; margin: 0 auto 1rem; font-size: 4rem;">
+                            👤
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="alert('Photo upload feature coming soon!')">
+                            Change Photo
+                        </button>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            Upload a clear, recent photo of yourself. Profiles with photos get 10x more matches!
+                        </p>
+                    </div>
+
+                    <!-- Basic Information -->
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="editName" 
+                            name="name" 
+                            class="form-control" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAge">Age</label>
+                        <input 
+                            type="number" 
+                            id="editAge" 
+                            name="age" 
+                            class="form-control" 
+                            placeholder="Enter your age"
+                            min="18" 
+                            max="100"
+                            required
+                        >
+                    </div>
+
+                    <!-- Bio Section -->
+                    <div class="form-group">
+                        <label for="editBio">About Me</label>
+                        <textarea 
+                            id="editBio" 
+                            name="bio" 
+                            class="form-control" 
+                            rows="4" 
+                            placeholder="Tell people about yourself. What makes you unique? What are you looking for?"
+                            style="resize: vertical;"
+                        ></textarea>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            Tip: Share your hobbies, interests, and what you're looking for in a relationship. Be authentic!
+                        </div>
+                    </div>
+
+                    <!-- Interests -->
+                    <div class="form-group">
+                        <label for="editInterests">Interests</label>
+                        <input 
+                            type="text" 
+                            id="editInterests" 
+                            name="interests" 
+                            class="form-control" 
+                            placeholder="e.g., hiking, cooking, reading, travel, music"
+                        >
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            Separate interests with commas. This helps us find better matches for you!
+                        </div>
+                    </div>
+
+                    <!-- Relationship Preferences -->
+                    <div class="form-group">
+                        <label>Looking For</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                                <input type="radio" name="lookingFor" value="serious" style="margin: 0;">
+                                Long-term relationship
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                                <input type="radio" name="lookingFor" value="casual" style="margin: 0;">
+                                Casual dating
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                                <input type="radio" name="lookingFor" value="friendship" style="margin: 0;">
+                                Friendship first
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                                <input type="radio" name="lookingFor" value="open" style="margin: 0;">
+                                Open to anything
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Age Range Preference -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="ageRangeMin">Minimum Age</label>
+                            <input 
+                                type="number" 
+                                id="ageRangeMin" 
+                                name="ageRangeMin" 
+                                class="form-control" 
+                                placeholder="18"
+                                min="18" 
+                                max="100"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="ageRangeMax">Maximum Age</label>
+                            <input 
+                                type="number" 
+                                id="ageRangeMax" 
+                                name="ageRangeMax" 
+                                class="form-control" 
+                                placeholder="65"
+                                min="18" 
+                                max="100"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label for="editLocation">Location</label>
+                        <input 
+                            type="text" 
+                            id="editLocation" 
+                            name="location" 
+                            class="form-control" 
+                            placeholder="City, State"
+                        >
+                    </div>
+
+                    <!-- Education & Career -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="editEducation">Education</label>
+                            <select id="editEducation" name="education" class="form-control">
+                                <option value="">Select Education Level</option>
+                                <option value="high-school">High School</option>
+                                <option value="some-college">Some College</option>
+                                <option value="bachelors">Bachelor's Degree</option>
+                                <option value="masters">Master's Degree</option>
+                                <option value="doctorate">Doctorate</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editOccupation">Occupation</label>
+                            <input 
+                                type="text" 
+                                id="editOccupation" 
+                                name="occupation" 
+                                class="form-control" 
+                                placeholder="Your job title or profession"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle Preferences -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label for="smoking">Smoking</label>
+                            <select id="smoking" name="smoking" class="form-control">
+                                <option value="">Prefer not to say</option>
+                                <option value="never">Never</option>
+                                <option value="occasionally">Occasionally</option>
+                                <option value="regularly">Regularly</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="drinking">Drinking</label>
+                            <select id="drinking" name="drinking" class="form-control">
+                                <option value="">Prefer not to say</option>
+                                <option value="never">Never</option>
+                                <option value="occasionally">Occasionally</option>
+                                <option value="regularly">Regularly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            Save Changes
+                        </button>
+                        <a href="profile.html" class="btn btn-secondary btn-large">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Profile Tips -->
+                <div class="card" style="margin-top: 2rem; background: var(--background-color);">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Profile Tips</h4>
+                    <ul style="margin-left: 1.2rem; color: var(--text-secondary);">
+                        <li><strong>Be authentic:</strong> Write genuinely about yourself and what you're looking for</li>
+                        <li><strong>Add details:</strong> Specific interests help find better matches</li>
+                        <li><strong>Stay positive:</strong> Focus on what you enjoy and what you want</li>
+                        <li><strong>Keep it fresh:</strong> Update your profile regularly to stay relevant</li>
+                        <li><strong>Use good photos:</strong> Clear, recent photos get more matches</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom text-center">
+                <p>&copy; 2025 Meet Your Age. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/socket-manager.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
